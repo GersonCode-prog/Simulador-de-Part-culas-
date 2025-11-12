@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Partículas - Física Avanzada</title>
+    <meta name="description" content="Simulador interactivo de partículas con física avanzada y animaciones responsivas">
+    <meta name="keywords" content="simulador, partículas, física, animaciones, javascript, canvas">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div class="container">
+        <h1>⚛️ Simulador de Partículas</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <div class="control-item">
+                    <label>
+                        Número de Partículas: <span id="particleCount">75</span>
+                    </label>
+                    <input type="range" id="particles" min="10" max="200" value="75">
+                </div>
+                
+                <div class="control-item">
+                    <label>
+                        Fuerza del Ratón: <span id="mouseForceValue">50</span>
+                    </label>
+                    <input type="range" id="mouseForce" min="0" max="100" value="50">
+                </div>
+                
+                <div class="control-item">
+                    <label>
+                        Gravedad: <span id="gravityValue">0.1</span>
+                    </label>
+                    <input type="range" id="gravity" min="0" max="100" value="10">
+                </div>
+                
+                <div class="control-item">
+                    <label>
+                        Fricción: <span id="frictionValue">0.99</span>
+                    </label>
+                    <input type="range" id="friction" min="90" max="100" value="99">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="toggle-switch">
+                    <label class="switch">
+                        <input type="checkbox" id="attractMode" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>Atraer (desactivar para repeler)</span>
+                </div>
+                
+                <div class="toggle-switch">
+                    <label class="switch">
+                        <input type="checkbox" id="particleInteraction">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Interacción entre partículas</span>
+                </div>
+                
+                <div class="toggle-switch">
+                    <label class="switch">
+                        <input type="checkbox" id="trails">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Estelas</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" id="reset">🔄 Reiniciar</button>
+                <button class="btn-secondary" id="explode">💥 Explosión</button>
+                <button class="btn-secondary" id="pause">⏸️ Pausar</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="canvas"></canvas>
+            <div class="info">
+                <div>🖱️ Mueve el ratón para interactuar</div>
+                <div>🖱️ Click para crear explosión</div>
+                <div>⌨️ Espacio: Pausar | R: Reset | E: Explosión</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="advanced-effects.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
